@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eric | Thermal & Fluids Engineer</title>
   <meta property="og:title" content="Eric Chettiar — Thermal &amp; Fluids Engineer" />
-  <meta property="og:description" content="MS Mechanical Engineer at Northeastern. BEV battery thermal management, data center liquid cooling, CFD optimization." />
+  <meta property="og:description" content="MS Mechanical Engineer (Thermofluids), Northeastern, Dec 2026. Battery thermal management model validation, data center liquid cooling, CFD optimization." />
   <meta property="og:image" content="https://eric-chettiar.github.io/preview.png" />
   <meta property="og:url" content="https://eric-chettiar.github.io" />
   <meta property="og:type" content="website" />
@@ -364,6 +364,7 @@
       cursor: pointer;
     }
     .project-card:hover { background: var(--surface); }
+    .projects-grid > a > .project-card { height: 100%; }
 
     .project-card.featured {
       grid-column: 1 / -1;
@@ -776,7 +777,7 @@
     <div class="hero-glow"></div>
     <div class="hero-glow-cool"></div>
 
-    <div class="hero-badge">Available — May 2027 Graduation</div>
+    <div class="hero-badge">MS Dec 2026 · Open to full-time roles</div>
 
     <h1 class="hero-name">
       ERIC<br><span class="accent">CHETTIAR</span>
@@ -805,8 +806,8 @@
       <div class="stat-label">Heat Transfer Enhancement</div>
     </div>
     <div class="stat reveal">
-      <div class="stat-num">9</div>
-      <div class="stat-label">Simscape Model Phases</div>
+      <div class="stat-num">0.074°C</div>
+      <div class="stat-label">Model-to-Test RMS Error</div>
     </div>
     <div class="stat reveal">
       <div class="stat-num">25+</div>
@@ -827,13 +828,13 @@
     <div class="about-grid">
       <div class="about-text reveal">
         <p>
-          I'm a <strong>Thermofluids MS student at Northeastern University</strong> with a focus on computational and experimental thermal systems. My research spans battery thermal management modeling, liquid cooling for high-performance electronics, and heat exchanger design optimization.
+          I'm completing my <strong>MS in Mechanical Engineering (Thermofluids) at Northeastern University</strong> in December 2026, with a focus on computational and experimental thermal systems. My thesis calibrates and validates a battery thermal management model against real test-rig data, and my research also covers liquid cooling for high-performance electronics and heat exchanger optimization.
         </p>
         <p>
           Before joining Northeastern, I worked as a <strong>Project Engineer at Capco Water Solutions</strong> in India, gaining hands-on exposure to fluid system design and thermal equipment commissioning. I bring both industry and research perspectives to every project.
         </p>
         <p>
-          I'm currently seeking <strong>thermal engineering internship and co-op roles</strong> starting 2026, particularly in data center liquid cooling and EV thermal systems — domains where my simulation and CFD work directly applies.
+          I'm seeking <strong>full-time thermal and mechanical engineering roles</strong>, particularly in data center cooling and mission-critical infrastructure, where my modeling, test-correlation, and CFD work directly applies. Open to relocating anywhere in the U.S.
         </p>
       </div>
 
@@ -841,8 +842,8 @@
         <div class="focus-item">
           <div class="focus-icon">🔋</div>
           <div>
-            <h4>EV Thermal Management</h4>
-            <p>Battery cooling loop simulation in Simscape — validated against Chalmers/Volvo BEV Loop 3 benchmarks. Hysteresis control, WLTC drive cycle, temperature-dependent parameters.</p>
+            <h4>Battery Thermal Management</h4>
+            <p>Hybrid PCM–liquid cooling model calibrated against bench-test data to 0.074°C RMS, with cross-validation and an honest identifiability analysis. Built on an earlier Simscape replication of the Chalmers/Volvo BEV loop.</p>
           </div>
         </div>
         <div class="focus-item">
@@ -871,50 +872,66 @@
 
     <div class="projects-grid">
 
-      <!-- FEATURED: Simscape BEV -->
-      <a href="bev-tms.html" style="text-decoration:none;color:inherit;display:contents;">
-      <div class="project-card featured reveal">
+      <!-- FEATURED: MS Thesis -->
+      <div class="project-card featured reveal" style="cursor:default;">
         <div>
-          <div class="project-type">Research · MATLAB / Simscape</div>
-          <h3>BEV Battery Thermal Management System</h3>
+          <div class="project-type">MS Thesis · MATLAB / Simscape / Python</div>
+          <h3>Hybrid PCM–Liquid Battery Thermal Management: Model Calibration &amp; Validation</h3>
           <p>
-            A 9-phase closed-loop thermal simulation of the Chalmers/Volvo BEV Loop 3 cooling circuit, built from the ground up in MATLAB Simscape. The model replicates the full coolant circuit — pump, cold plate, radiator, and hysteresis relay control — with linear temperature-dependent battery internal resistance and a WLTC drive cycle heat load profile.
+            A reduced-order thermal-resistance network (battery core → PCM → cold plate, plus a direct battery-to-cold-plate path) with Hausen-correlation convection, built in Simscape and calibrated against five steady-state tests on a bench-top liquid-cooling rig (0.3–1.0 L/min, two power levels).
           </p>
           <div class="project-metrics">
-            <span class="metric-badge hot">Validated vs. published data</span>
-            <span class="metric-badge amber">WLTC drive cycle</span>
-            <span class="metric-badge cool">50/50 EG/water coolant</span>
+            <span class="metric-badge hot">0.074°C RMS fitted error</span>
+            <span class="metric-badge amber">0.111°C leave-one-out avg.</span>
+            <span class="metric-badge cool">29–145% meter error corrected</span>
           </div>
           <p style="font-size:0.83rem; color:var(--muted);">
-            Hysteresis relay control with thresholds at 310.65 K / 303.15 K. Fixed thermal resistance radiator (R = 0.001515 K/W). Nusselt number Nu = 7.54 for parallel-plate laminar flow. Presented to and accepted by research advisor Prof. Hongwei Sun.
+            Found the rig's flow meter under-reading by 29–145% and replaced it with an energy-balance flow estimate, cutting unfitted model error from 1.08°C to 0.63°C before any fitting. A 4-parameter lsqnonlin fit, confirmed in MATLAB and Python, brought error to 0.074°C, validated by blind hold-out and leave-one-out cross-validation. 200 random-start refits showed which quantities the steady-state data can and can't pin down. Transient validation against an independent cyclic dataset is the next step.
           </p>
           <div class="project-tags">
             <span class="tag">Simscape</span>
-            <span class="tag">Simulink</span>
-            <span class="tag">MATLAB</span>
-            <span class="tag">Battery TMS</span>
-            <span class="tag">Hysteresis Control</span>
-            <span class="tag">Thermal Resistance</span>
+            <span class="tag">Python</span>
+            <span class="tag">Parameter Estimation</span>
+            <span class="tag">Cross-Validation</span>
+            <span class="tag">Test Correlation</span>
+            <span class="tag">PCM</span>
           </div>
         </div>
         <div class="thermal-viz">
           <svg class="schematic-lines" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-            <!-- coolant loop schematic lines -->
             <rect x="40" y="40" width="320" height="220" rx="8" fill="none" stroke="white" stroke-width="1.5" stroke-dasharray="6 4"/>
             <rect x="80" y="80" width="100" height="60" rx="4" fill="none" stroke="white" stroke-width="1"/>
             <rect x="220" y="80" width="100" height="60" rx="4" fill="none" stroke="white" stroke-width="1"/>
             <rect x="140" y="180" width="120" height="50" rx="4" fill="none" stroke="white" stroke-width="1"/>
             <line x1="180" y1="140" x2="180" y2="180" stroke="white" stroke-width="1"/>
             <line x1="220" y1="155" x2="220" y2="180" stroke="white" stroke-width="1"/>
-            <circle cx="200" cy="160" r="14" fill="none" stroke="white" stroke-width="1.2"/>
-            <path d="M193 160 L207 153 L207 167 Z" fill="white" opacity="0.6"/>
           </svg>
           <div style="z-index:1; text-align:center; padding: 0 1.5rem;">
-            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:rgba(249,115,22,0.8); letter-spacing:0.1em; margin-bottom:0.3rem;">T_BATTERY</div>
-            <div style="font-family:'Syne',sans-serif; font-weight:800; font-size:2rem; background:linear-gradient(135deg,#f97316,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">333 K</div>
-            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.65rem; color:rgba(255,255,255,0.3); letter-spacing:0.08em; margin-top:0.3rem;">INIT TEMP · RANGE SCENARIO</div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:rgba(249,115,22,0.8); letter-spacing:0.1em; margin-bottom:0.3rem;">MODEL vs. TEST</div>
+            <div style="font-family:'Syne',sans-serif; font-weight:800; font-size:2rem; background:linear-gradient(135deg,#f97316,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">0.074°C</div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:0.65rem; color:rgba(255,255,255,0.3); letter-spacing:0.08em; margin-top:0.3rem;">RMS ERROR · 5 STEADY-STATE POINTS</div>
           </div>
-          <div class="thermal-viz-label">SIMSCAPE LOOP 3 — 9-PHASE MODEL</div>
+          <div class="thermal-viz-label">BENCH-TEST CALIBRATED NETWORK MODEL</div>
+        </div>
+      </div>
+
+      <!-- BEV replication -->
+      <a href="bev-tms.html" style="text-decoration:none;color:inherit;">
+      <div class="project-card reveal">
+        <div class="project-type">Research · MATLAB / Simscape</div>
+        <h3>BEV Battery Cooling Loop Replication</h3>
+        <p>
+          A 9-phase closed-loop simulation of the Chalmers/Volvo BEV Loop 3 cooling circuit, built from the ground up in Simscape: pump, cold plate, radiator, and hysteresis relay control, with temperature-dependent battery internal resistance under a WLTC drive-cycle heat load. Validated against the published reference study and presented to Prof. Hongwei Sun.
+        </p>
+        <div class="project-metrics">
+          <span class="metric-badge hot">Validated vs. published data</span>
+          <span class="metric-badge amber">WLTC drive cycle</span>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Simscape</span>
+          <span class="tag">Simulink</span>
+          <span class="tag">Hysteresis Control</span>
+          <span class="tag">Battery TMS</span>
         </div>
       </div>
       </a>
@@ -943,7 +960,7 @@
       </a>
 
       <!-- Wind Tunnel / PCM -->
-      <a href="wind-tunnel.html" style="text-decoration:none;color:inherit;">
+      <a href="wind-tunnel.html" style="text-decoration:none;color:inherit;grid-column:1 / -1;">
       <div class="project-card reveal">
         <div class="project-type">RA Research · Experimental</div>
         <h3>Wind Tunnel Facility & PCM Thermal Characterization</h3>
@@ -1076,7 +1093,7 @@
           <div class="exp-role">Research Assistant — Battery Thermal Management</div>
           <div class="exp-org">Northeastern University · Prof. Hongwei Sun</div>
           <div class="exp-desc">
-            Built a 9-phase Simscape replication of the Chalmers/Volvo BEV Loop 3 cooling circuit, validated against GT-Suite reference data. Now leading independent research (Phases 10–12): 12-cell pack, step C-rate profiles, PID variable flow control, Hausen-correlation dynamic Nu, and a custom Simscape cold plate component with real geometry UA.
+            MS thesis on a hybrid PCM–liquid battery thermal management system. Calibrated a reduced-order Simscape model against bench-test data to 0.074°C RMS, after diagnosing and correcting a 29–145% flow-meter under-read with an energy-balance method. Validated by hold-out and leave-one-out cross-validation (0.111°C average) and traced four model errors by back-solving against measured data. Earlier built a 9-phase replication of the Chalmers/Volvo BEV Loop 3 cooling circuit.
           </div>
         </div>
       </div>
@@ -1117,10 +1134,10 @@
       <h2 class="section-title reveal">Let's Connect</h2>
       <div class="section-divider reveal"></div>
       <p class="contact-sub reveal">
-        I'm actively looking for thermal engineering internships and co-ops for 2026–2027, particularly in <strong style="color:var(--text);">data center liquid cooling</strong> and <strong style="color:var(--text);">EV thermal systems</strong>. Open to research collaborations too.
+        I'm looking for full-time thermal and mechanical engineering roles, particularly in <strong style="color:var(--text);">data center cooling</strong> and <strong style="color:var(--text);">mission-critical infrastructure</strong>. Open to relocating anywhere in the U.S.
       </p>
       <div class="contact-links reveal">
-        <a href="mailto:chettiar.e@northeastern.edu" class="contact-link">
+        <a href="mailto:chettiar.e@outlook.com" class="contact-link">
           <span>✉</span> Email Me
         </a>
         <a href="https://linkedin.com/in/eric-chettiar-2021" target="_blank" class="contact-link">
